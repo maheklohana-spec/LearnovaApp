@@ -252,6 +252,6 @@ Recommended screenshots include:
 
 ## Author
 
-Mahek Lohana
+Mahek Lohana, sumit Bhatia , Mahek Nanwani
 
-[GitHub Profile](https://github.com/Sumit182004)
+
