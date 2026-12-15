@@ -193,7 +193,7 @@ def validate_assessment(
         config: dict,
 ):
     # Must contain exactly 15 questions
-    if len(questions) != 15:
+    if not isinstance(questions, list) or len(questions) != 15:
         return False
     # Build expected counts
     expected = {}
@@ -216,6 +216,8 @@ def validate_assessment(
         }
 
     for question in questions:
+        if not isinstance(question, dict):
+            return False
         subject = question.get("subject")
         difficulty = str(
             question.get(
@@ -225,7 +227,7 @@ def validate_assessment(
         ).lower()
 
         # Validate subject
-        if subject not in expected:
+        if not isinstance(subject, str) or subject not in expected:
             return False
 
         # Validate difficulty
@@ -237,7 +239,7 @@ def validate_assessment(
             return False
 
         # Validate question text
-        if not question.get("question"):
+        if not isinstance(question.get("question"), str) or not question["question"].strip():
             return False
 
         # Validate options
@@ -246,6 +248,8 @@ def validate_assessment(
         if (
                 not isinstance(options, list)
                 or len(options) != 4
+                or any(not isinstance(option, str) or not option.strip() for option in options)
+                or len({option.strip().casefold() for option in options}) != 4
         ):
             return False
 
@@ -255,7 +259,7 @@ def validate_assessment(
         )
 
         if (
-                not isinstance(correct_answer, int)
+                type(correct_answer) is not int
                 or correct_answer < 0
                 or correct_answer > 3
         ):
